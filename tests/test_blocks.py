@@ -43,7 +43,9 @@ def test_last_token_is_never_matched():
 def test_same_tokens_after_a_different_prefix_do_not_match():
     manager = BlockManager(num_blocks=8, block_size=2)
     fill(manager, [1, 2, 3, 4])
-    assert manager.match([9, 9, 3, 4, 5])[0] == []
+    other = fill(manager, [9, 9])
+    # [3, 4] is cached, but as the continuation of [1, 2].
+    assert manager.match([9, 9, 3, 4, 5])[0] == other
 
 
 def test_eviction_takes_the_tail_of_a_prefix_first():

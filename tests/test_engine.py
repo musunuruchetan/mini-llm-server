@@ -73,6 +73,15 @@ def test_burst_with_a_shared_prefix_computes_it_once(make_engine):
     assert [seq.num_cached for seq in seqs] == [0] + [40] * 5
 
 
+def test_oldest_request_is_never_preempted(make_engine):
+    engine = make_engine(num_blocks=16)
+    params = SamplingParams(max_tokens=40, temperature=0, ignore_eos=True)
+    seqs = [engine.add(str(i), [i] * 8, params) for i in range(4)]
+    run(engine)
+    assert engine.scheduler.preemptions > 0
+    assert seqs[0].preemptions == 0
+
+
 def test_stop_token_ends_the_sequence(make_engine, model):
     engine = make_engine()
     [output] = engine.generate([[1, 2, 3]], GREEDY)
