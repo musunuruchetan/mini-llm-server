@@ -92,6 +92,7 @@ def main() -> None:
     }
     if args.out:
         setup = {k: str(v) for k, v in vars(args).items() if k != "out"}
+        args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps({"setup": setup, "results": results}, indent=2) + "\n")
 
 

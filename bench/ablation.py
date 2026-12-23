@@ -195,6 +195,7 @@ def main() -> None:
         device = torch.cuda.get_device_name() if args.device.startswith("cuda") else "cpu"
         setup = {"device": device, "torch": torch.__version__, "dtype": str(dtype)}
         setup |= {k: v for k, v in vars(args).items() if k != "out"}
+        args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps({"setup": setup, "results": results}, indent=2) + "\n")
 
 
